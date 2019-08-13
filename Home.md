@@ -34,4 +34,5 @@ function area.RenderWindow()
     return true
 end
 
-SWE.Loop(win)```
+SWE.Loop(win)
+```
