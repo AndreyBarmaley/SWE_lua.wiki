@@ -1,6 +1,7 @@
-### Создаем GUI элемент кнопка, с эффектом нажимания
+**пример 2:**
+[[https://user-images.githubusercontent.com/8620726/62915038-78b47000-bd82-11e9-9064-7eb54b7a9895.png]]
 
-пример 2:
+Код приложения:
 
 ```lua
 require 'SWE'                                  
@@ -80,5 +81,4 @@ end
 SWE.MainLoop(win)
 ```
 
-Результат
-[[https://user-images.githubusercontent.com/8620726/62915038-78b47000-bd82-11e9-9064-7eb54b7a9895.png]]
+Комментрии к коду:
