@@ -1,6 +1,7 @@
 **пример 1:**
 [[https://user-images.githubusercontent.com/8620726/62912950-b19c1700-bd79-11e9-85c3-0bae521ffe02.png]]
 
+Код приложения:
 
 ```lua
 require 'SWE'
