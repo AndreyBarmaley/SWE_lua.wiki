@@ -47,7 +47,7 @@ SWE.MainLoop(win)
 ```
 
 получаем такую картинку
-[[..//images//example1.png]]
+[[https://user-images.githubusercontent.com/8620726/62912950-b19c1700-bd79-11e9-85c3-0bae521ffe02.png]]
 
 комментарий к коду
 ```lua
