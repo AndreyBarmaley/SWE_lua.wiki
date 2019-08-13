@@ -47,5 +47,6 @@ local area = SWE.Window(100, 100, 100, 50)
 local frs = SWE.FontRender("terminus.ttf", 14, true)
 
 ```
-Переменные **win** и **area** это объект **SWE.Window**, по простому это базовая сущность (квадратная область), которая размещается на сцене и получает кучу всяких events, у нас определены две для **area** - **MouseClickEvent** и **MouseFocusEvent**
+Переменные **win** и **area** это объект **SWE.Window**, по простому **SWE.Window** это базовая сущность (квадратная область), которая размещается на сцене и получает кучу всяких **events**, у нас определены две для **area** - **MouseClickEvent** и **MouseFocusEvent**
+
 А переменная **frs** это вспомогательный объект **SWE.FontRender**, для рисования текста в методе **area.RenderWindow**
