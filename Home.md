@@ -39,3 +39,13 @@ SWE.Loop(win)
 
 получаем такую картинку
 [[images/example1.png]]
+
+комментарий к коду
+```lua
+local win = SWE.Init("Lua SWE", 640, 480, fullscreen, debug)
+local area = SWE.Window(100, 100, 100, 50)
+local frs = SWE.FontRender("terminus.ttf", 14, true)
+
+```
+Переменные **win** и **area** это объект **SWE.Window**, по простому это базовая сущность (квадратная область), которая размещается на сцене и получает кучу всяких events, у нас определены две для **area** - **MouseClickEvent** и **MouseFocusEvent**
+А переменная **frs** это вспомогательный объект **SWE.FontRender**, для рисования текста в методе **area.RenderWindow**
