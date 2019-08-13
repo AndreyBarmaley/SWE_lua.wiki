@@ -2,7 +2,8 @@
 
 пример:
 
-```require 'SWE'
+```lua
+require 'SWE'
 
 local fullscreen = false
 local debug = true
