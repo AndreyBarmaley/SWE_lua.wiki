@@ -1,4 +1,6 @@
 **пример 1:**
+[[https://user-images.githubusercontent.com/8620726/62912950-b19c1700-bd79-11e9-85c3-0bae521ffe02.png]]
+
 
 ```lua
 require 'SWE'
@@ -43,9 +45,6 @@ end
 
 SWE.MainLoop(win)
 ```
-
-получаем такую картинку
-[[https://user-images.githubusercontent.com/8620726/62912950-b19c1700-bd79-11e9-85c3-0bae521ffe02.png]]
 
 комментарий к коду
 ```lua
