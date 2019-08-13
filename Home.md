@@ -36,3 +36,6 @@ end
 
 SWE.Loop(win)
 ```
+
+получаем такую картинку
+[[images/example1.png]]
