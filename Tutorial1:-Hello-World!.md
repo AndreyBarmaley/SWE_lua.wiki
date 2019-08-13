@@ -47,7 +47,7 @@ end
 SWE.MainLoop(win)
 ```
 
-комментарий к коду
+Комментарий к коду:
 ```lua
 local win = SWE.Init("Lua SWE", 640, 480, fullscreen, debug)
 local area = SWE.Window(100, 100, 100, 50)
