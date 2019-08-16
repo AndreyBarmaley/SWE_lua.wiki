@@ -88,4 +88,20 @@ local txcur = SWE.Texture.Image("cursor16.png")
 SWE.CursorLoad(txcur)
 ```
 
-отключаем системный курсор, и загружаем вместо него свою картинку
+Отключаем системный курсор, и загружаем вместо него свою картинку
+Переменная **butn** это объект **SWE.Window** и у него определены два events: **MousePressEvent** и **MouseReleaseEvent**
+```lua
+function butn.MousePressEvent(x, y, btn)
+    butn.pressed = true                 
+    SWE.DisplayDirty()                  
+    SWE.Audio.SoundPlay("click.ogg")    
+    return true                         
+end                                     
+
+function butn.MouseReleaseEvent(x, y, btn)
+    butn.pressed = false                  
+    SWE.DisplayDirty()                    
+    SWE.PushEvent(3333, nil, area)        
+    return true                           
+end
+```
