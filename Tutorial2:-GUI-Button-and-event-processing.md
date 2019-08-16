@@ -105,3 +105,6 @@ function butn.MouseReleaseEvent(x, y, btn)
     return true                           
 end
 ```
+
+Метод **SWE.DisplayDirty** устанавливает флаг принудительного обновления для сцены, а метод **SWE.PushEvent** отправляет **custom event** (в виде кода 3333) нашему второму объекту **area**, второй параметр метода это **pointer data**
+
