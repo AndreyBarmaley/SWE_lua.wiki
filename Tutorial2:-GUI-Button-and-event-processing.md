@@ -82,3 +82,10 @@ SWE.MainLoop(win)
 ```
 
 Комментрий к коду:
+```lua
+SWE.CursorHide()
+local txcur = SWE.Texture.Image("cursor16.png")
+SWE.CursorLoad(txcur)
+```
+
+отключаем системный курсор, и загружаем вместо него свою картинку
