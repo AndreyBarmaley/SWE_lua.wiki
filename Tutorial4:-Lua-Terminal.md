@@ -1,4 +1,4 @@
-[[https://user-images.githubusercontent.com/8620726/63160083-77967380-c00c-11e9-8574-d952cb1ad993.png]]
+[[https://user-images.githubusercontent.com/8620726/94357124-9081ad00-0085-11eb-8e57-e5cb17f724b8.png]]
 
 код программы:
 ```lua
