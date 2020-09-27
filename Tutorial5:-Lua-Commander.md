@@ -4,266 +4,21 @@
 ```lua
 require 'SWE'                              
 
-local fullscreen = false
-local dbgmsg = true     
+SWE.SetDebug(true)
 
-local win = SWE.DisplayInit("Lua SWE Commander", 240, 320, fullscreen, dbgmsg)
+local frs = SWE.FontRender("terminus.ttf", 14, SWE.Font.RenderSolid)
+local cols = 40
+local rows = 30
 
-if not win then
+local term = SWE.TerminalInit("LuaFileBrowser", frs, cols, rows)
+if not term then
     print("SWE init error")
-    os.exit(-1)            
-end                        
-
-local start = nil
-local frs14 = SWE.FontRender("terminus.ttf", 14, true)
-local exit = SWE.Window(220, 0, 20, 20)               
-local list = SWE.Window(20, 20, 200, 280)             
-list.items = {}                                       
+    os.exit(-1)
+end
 
 function ToInt(x)
     local integral, fractal = math.modf(x)
-    return integral                       
-end                                       
-
-function win.RenderWindow()
-    win:RenderClear(SWE.Color.Silver)
-    win:RenderRect(SWE.Color.Red, 0, 0, win.width, win.height)
-    return true                                               
-end                                                           
-
-function win.KeyPressEvent(key)
-    if SWE.Key.ESCAPE == key then
-        -- close scene, see SWE.MainLoop
-        win:SetVisible(false)           
-        return true                     
-    end                                 
-    return false                        
-end                                     
-
-function exit.RenderWindow()
-    exit:RenderClear(SWE.Color.DimGray)
-    exit:RenderRect(SWE.Color.Red, 0, 0, exit.width, exit.height)
-    exit:RenderText(frs14, "X", SWE.Color.Yellow, exit.width / 2, exit.height / 2, SWE.Align.Center, SWE.Align.Center)
-    return true                                                                                                       
-end                                                                                                                   
-
-function exit.MouseClickEvent(x,y,btn)
-    win:SetVisible(false)             
-    return true                       
-end                                   
-
-function CreateListItem(x, y, w, h, parent, label, isdir)
-    local item = SWE.Window(x, y, w, h, parent)          
-    local dirname, basename = SWE.SystemDirnameBasename(label)
-    item.label = basename                                     
-    item.isdir = isdir                                        
-    item.iscur = false                                        
-
-    item.RenderWindow = function()
-        item:RenderClear(SWE.Color.MidnightBlue)
-        if item.isdir then                      
-            if item.iscur then                  
-                item:RenderClear(SWE.Color.Yellow)
-                item:RenderText(frs14, "/" .. item.label, SWE.Color.MidnightBlue, 10, item.height / 2, SWE.Align.Left, SWE.Align.Center)
-            else                                                                                                                        
-                item:RenderText(frs14, "/" .. item.label, SWE.Color.White, 10, item.height / 2, SWE.Align.Left, SWE.Align.Center)       
-            end                                                                                                                         
-        else                                                                                                                            
-            if item.iscur then                                                                                                          
-                item:RenderClear(SWE.Color.Yellow)                                                                                      
-                item:RenderText(frs14, item.label, SWE.Color.MidnightBlue, 10, item.height / 2, SWE.Align.Left, SWE.Align.Center)       
-            else                                                                                                                        
-                item:RenderText(frs14, item.label, SWE.Color.Yellow, 10, item.height / 2, SWE.Align.Left, SWE.Align.Center)             
-            end                                                                                                                         
-        end                                                                                                                             
-        return true                                                                                                                     
-    end                                                                                                                                 
-
-    item.MouseClickEvent = function(x,y,btn)
-        if item.iscur then                  
-            list.ItemSelectedAction(item)   
-        else                                
-            list.SetItemSelected(item)      
-        end                                 
-        return true                         
-    end                                     
-
-    item.SystemUserEvent = function(a,b)
-        if a == 3331 then               
-            item.iscur = false          
-        end                             
-        if a == 3332 then               
-            item.iscur = true           
-            list.current = item.label   
-            -- send: list redraw        
-            SWE.PushEvent(3334, nil, list)
-        end                               
-    end                                   
-
-    return item
-end            
-
-function GetDirsFiles(cwd)
-    local names = SWE.SystemReadDirectory(cwd)
-    local dirs = {}                           
-    local files = {}                          
-
-    for k,v in pairs(names) do
-        if v == "file" then   
-            if not string.find(k, "start%.lua") and
-                string.find(k, "%.lua$") then      
-                table.insert(files, k)             
-            end                                    
-        else                                       
-            table.insert(dirs, k)                  
-        end                                        
-    end                                            
-
-    return dirs, files
-end                   
-
-function list.SetItemSelected(val)
-    if type(val) == "number" then 
-        if 0 < val and val <= #list.items then
-            -- send: remove all selected      
-            SWE.PushEvent(3331, nil, nil)     
-            -- send: item only selected       
-            SWE.PushEvent(3332, nil, list.items[val])
-            list.selIndex = val                      
-        end                                          
-    elseif type(val) == "table" then                 
-        -- send: remove all selected                 
-        SWE.PushEvent(3331, nil, nil)                
-        -- send: item only selected                  
-        SWE.PushEvent(3332, nil, val)                
-
-        for k,v in pairs(list.items) do
-            if val.label == v.label then
-                list.selIndex = k       
-                break                   
-            end                         
-        end                             
-    end                                 
-end                                     
-
-function list.ItemSelectedAction(item)
-    if type(item) == "table" then     
-        if item.isdir then            
-            -- send: change dirs      
-            SWE.PushEvent(3333, nil, list)
-        else                              
-            start = item.label            
-            win:SetVisible(false)         
-        end                               
-    end                                   
-end                                       
-
-function list.FillItems(cwd)
-    local itemHeight = frs14.lineHeight + 4
-    list.cwd = cwd                         
-
-    local dirs, files = GetDirsFiles(list.cwd)
-
-    table.sort(dirs)
-    table.sort(files)
-
-    for i = 1, #list.items do
-        list.items[i]:SetVisible(false)
-        list.items[i] = nil            
-    end                                
-
-    for i = 1, #dirs do
-        local item = CreateListItem(0, 0, list.width - 2, itemHeight, list, dirs[i], true)
-        item:SetVisible(false)                                                            
-        table.insert(list.items, item)                                                    
-    end                                                                                   
-
-    for i = 1, #files do
-        local item = CreateListItem(0, 0, list.width - 2, itemHeight, list, files[i], false)
-        item:SetVisible(false)                                                              
-        table.insert(list.items, item)                                                      
-    end                                                                                     
-
-    collectgarbage()
-
-    list.topIndex = 1
-    list.maxItems = math.min(ToInt((list.height - 20) / itemHeight), #list.items)
-    list.lastIndex = #list.items - list.maxItems + 1                             
-    list.SetItemSelected(1)                                                      
-
-    if list.lastIndex < 1 then
-        list.lastIndex = 1    
-    end                       
-end                           
-
-function list.ItemsDisposition()
-    local itemHeight = frs14.lineHeight + 4
-    local itemPosY = 20                    
-
-    for i = 1, #list.items do
-        list.items[i]:SetVisible(false)
-    end                                
-
-    for i = list.topIndex, list.topIndex + list.maxItems - 1 do
-        list.items[i]:SetPosition(1, itemPosY)                 
-        list.items[i]:SetVisible(true)                         
-        itemPosY = itemPosY + itemHeight                       
-    end                                                        
-end                                                            
-
-function list.KeyPressEvent(key)
-    if SWE.Key.LEFT == key then 
-        SWE.DisplayDirty()      
-        return true             
-    elseif SWE.Key.UP == key and 1 < list.selIndex then
-        list.SetItemSelected(list.selIndex - 1)        
-        if list.selIndex < list.topIndex then          
-            list.topIndex = list.topIndex - 1          
-        end                                            
-        list:RenderWindow()                            
-        return true                                    
-    elseif SWE.Key.DOWN == key and list.selIndex < #list.items then
-        list.SetItemSelected(list.selIndex + 1)                    
-        if list.selIndex > list.topIndex + list.maxItems - 1 then  
-            list.topIndex = list.topIndex + 1                      
-        end                                                        
-        list:RenderWindow()                                        
-        return true                                                
-    elseif SWE.Key.RETURN == key then                              
-        list.ItemSelectedAction(list.items[list.selIndex])         
-        return true                                                
-    end                                                            
-    return false                                                   
-end                                                                
-
-function list.ScrollUpEvent(x,y)
-    if 1 < list.topIndex then
-        list.topIndex = list.topIndex - 1
-        list:RenderWindow()
-    end
-    return true
-end
-
-function list.ScrollDownEvent(x,y)
-    if list.topIndex < list.lastIndex then
-        list.topIndex = list.topIndex + 1
-        list:RenderWindow()
-    end
-    return true
-end
-
-function list.SystemUserEvent(a,b)
-    if a == 3333 then
-        if list.current == ".." then
-            local dirname, basename = SWE.SystemDirnameBasename(list.cwd)
-            list.FillItems(dirname)
-        else
-            list.FillItems(list.cwd .. "/" .. list.current)
-        end
-        SWE.DisplayDirty()
-    elseif a == 3334 then
-        SWE.DisplayDirty()
-    end
+    return integral
 end
 
 function ShrinkLongName(name, smax)
@@ -277,19 +32,202 @@ function ShrinkLongName(name, smax)
     return name
 end
 
-function list.RenderWindow()
-    list:RenderClear(SWE.Color.MidnightBlue)
-    local shrink = "[ " .. ShrinkLongName(list.cwd, ToInt((list.width - 45) / frs14.fixedWidth)) .. " ]"
-    list:RenderText(frs14, shrink, SWE.Color.Yellow, 5, 10, SWE.Align.Left, SWE.Align.Center)
-    list:RenderRect(SWE.Color.Red, 0, 0, list.width, list.height)
-    list:ItemsDisposition()
+function PrettySize(sz)
+
+    local szlen = string.len(tostring(sz))
+    if szlen > 11 then
+        return tostring(ToInt(sz / 1073741824)) .. "G"
+    elseif szlen > 8 then
+        return tostring(ToInt(sz / 1048576)) .. "M"
+    elseif szlen > 5 then
+        return tostring(ToInt(sz / 1024)) .. "K"
+    end
+    return tostring(sz)
+end
+
+function GetDirsFiles(cwd)
+    local names = SWE.SystemReadDirectory(cwd)
+    local dirs = {}
+    local files = {}
+    local dotIndex = nil
+
+    for k,v in pairs(names) do
+        if v == "file" then
+            if not string.find(k, "start%.lua") and
+                string.find(k, "%.lua$") then
+                table.insert(files, k)
+            end
+        elseif v == "directory" then
+            table.insert(dirs, k)
+            if string.find(k, "%.%.") then
+                dotIndex = #dirs
+            end
+        end
+    end
+
+    if not dotIndex then
+        table.insert(dirs, 1, SWE.SystemConcatePath(cwd, ".."))
+    end
+
+    return dirs, files
+end
+
+function term.SetCurrentDirectory(self, cwd)
+    term.cwd = cwd
+    local dirs, files = GetDirsFiles(cwd)
+
+    table.sort(dirs)
+    table.sort(files)
+
+    term.dirs = dirs
+    term.files = files
+    term.skipline = 0
+    term.selected = 1
+end
+
+function term.EndLine(self,num)
+    return term:CursorMoveDown(num or 1):CursorMoveFirst()
+end
+
+function term.DrawDirectoryLine(self, path, selected)
+    if selected then
+        term:SetColors(SWE.Color.Navy, SWE.Color.Yellow)
+    else
+        term:SetColors(SWE.Color.White, SWE.Color.Navy)
+    end
+
+    local dirname, basename = SWE.SystemDirnameBasename(path)
+    local stat = SWE.SystemFileStat(path)
+    local label = "<DIR>"
+    local name = "/" .. ShrinkLongName(basename, term.cols - (string.len(label) + 2))
+
+    term:DrawText(name)
+
+    if selected then
+        term:DrawHLine(cols - string.len(name), 0x20)
+    end
+
+    term:CursorMoveLast():CursorMoveLeft(string.len(label)):DrawText(label)
+
+    if selected then
+        local curx, cury = term:CursorPosition()
+        term:DrawSelectedStat(basename, stat)
+        term:CursorPosition(curx, cury)
+    end
+
+    return term
+end
+
+function term.DrawFileLine(self, path, selected)
+    if selected then
+        term:SetColors(SWE.Color.Navy,SWE.Color.Yellow)
+    else
+        term:SetColors(SWE.Color.Silver,SWE.Color.Navy)
+    end
+
+    local dirname, basename = SWE.SystemDirnameBasename(path)
+    local stat = SWE.SystemFileStat(path)
+    local label = PrettySize(stat.size)
+    local name = ShrinkLongName(basename, term.cols - (string.len(label) + 4))
+
+    term:DrawText(name)
+
+    if selected then
+        term:DrawHLine(cols - string.len(name), 0x20)
+    end
+
+    term:CursorMoveLast():CursorMoveLeft(string.len(label)):DrawText(label)
+
+    if selected then
+        local curx, cury = term:CursorPosition()
+        term:DrawSelectedStat(basename, stat)
+        term:CursorPosition(curx, cury)
+    end
+
+    return term
+end
+
+function term.DrawSelectedStat(self, name, stat)
+    if stat.isdir then
+        term:SetColors(SWE.Color.White, SWE.Color.Navy)
+    else
+        term:SetColors(SWE.Color.Silver,SWE.Color.Navy)
+    end
+    term:CursorPosition(1, term.rows - 2):DrawText(ShrinkLongName(name, term.cols - (string.len(stat.access) + 5)))
+    term:CursorMoveLast():CursorMoveLeft(string.len(stat.access) + 1):DrawText(stat.access)
+end
+
+function term.RenderWindow()
+    term:CursorPosition(0, 0):FillColors(SWE.Color.Silver, SWE.Color.Navy, term.cols, term.rows)
+    term:CursorPosition(0, 0):FillProperty(frs.blended, frs.style, frs.hinting, term.cols, term.rows)
+    term:CursorPosition(0, 0):FillCharset(0x20, term.cols, term.rows)
+
+    term:CursorPosition(0, 1)
+    local rows = term.rows - 4
+
+    for i = 1, #term.dirs do
+        local index = i
+        if term.skipline < index and index <= term.skipline + rows then
+            term:CursorMoveRight():DrawDirectoryLine(term.dirs[i], term.selected == index):EndLine()
+        end
+    end
+
+    for i = 1, #term.files do
+        local index = i + #term.dirs
+        if term.skipline < index and index <= term.skipline + rows then
+            term:CursorMoveRight()
+            term:DrawFileLine(term.files[i], term.selected == index)
+            term:EndLine()
+        end
+    end
+
+    local line = SWE.Line.Thin
+    term:CursorPosition(0, 0):SetColors(SWE.Color.White, SWE.Color.Navy):DrawRect(term.cols, term.rows, line)
+    term:CursorPosition(0, term.rows - 3):DrawChar(SWE.Char.LTee(line)):DrawHLine(term.cols - 2, SWE.Char.HLine(line)):DrawChar(SWE.Char.RTee(line))
+    term:SetFlush()
+
     return true
 end
 
-list.FillItems(SWE.SystemCurrentDirectory())
-SWE.MainLoop(win)
-
-if type(start) == "string" then
-    dofile(start)
+function term.KeyPressEvent(key)
+    if SWE.Key.RETURN == key then
+        if term.selected == 1 then
+            local dirname, basename = SWE.SystemDirnameBasename(term.dirs[term.selected])
+            local dirname2, basename2 = SWE.SystemDirnameBasename(dirname)
+            term:SetCurrentDirectory(dirname2)
+        elseif term.selected <= #term.dirs then
+            term:SetCurrentDirectory(term.dirs[term.selected])
+        end
+        SWE.DisplayDirty()
+    elseif SWE.Key.UP == key and 1 < term.selected then
+        term.selected = term.selected - 1
+        if term.selected == term.skipline then
+            term.skipline = term.skipline - 1
+        end
+        SWE.DisplayDirty()
+    elseif SWE.Key.LEFT == key and 1 < term.selected then
+        term.selected = 1
+        term.skipline = 0
+        SWE.DisplayDirty()
+    elseif SWE.Key.DOWN == key and term.selected < #term.dirs + #term.files then
+        term.selected = term.selected + 1
+        if term.selected > term.skipline + (term.rows - 4) then
+            term.skipline = term.skipline + 1
+        end
+        SWE.DisplayDirty()
+    elseif SWE.Key.RIGHT == key and term.selected < #term.dirs + #term.files then
+        term.selected = #term.dirs + #term.files
+        term.skipline = math.max(0, #term.dirs + #term.files - (term.rows - 4))
+        SWE.DisplayDirty()
+    elseif SWE.Key.ESCAPE == key then
+        -- close scene, see SWE.MainLoop
+        term:SetVisible(false)
+        return true
+    end
+    return false
 end
+
+term:SetCurrentDirectory(SWE.SystemCurrentDirectory())
+
+SWE.MainLoop(term)
 ```
