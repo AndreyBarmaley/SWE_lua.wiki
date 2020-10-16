@@ -1,6 +1,6 @@
 [[https://user-images.githubusercontent.com/8620726/94362145-c3896800-00a8-11eb-8fa8-60df198636e3.png]]
 
-код программы:
+source code:
 ```lua
 require 'SWE'                              
 
