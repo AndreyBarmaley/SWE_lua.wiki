@@ -3,3 +3,4 @@
 == Tutorials ==
 
 * [[Tutorial1: Hello World!]](https://github.com/AndreyBarmaley/SWE_lua/wiki/Tutorial1:-Hello-World) - Simple window with label
+* [[Tutorial2: Event processing]](https://github.com/AndreyBarmaley/SWE_lua/wiki/Tutorial2:-GUI-Button-and-event-processing) - Simple buttons and event processing
