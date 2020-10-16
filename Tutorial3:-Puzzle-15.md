@@ -212,7 +212,7 @@ end
 SWE.MainLoop(win)
 ```
 
-файл с данными **game15.json**:
+data file **game15.json**:
 ```json
 [
     { "left": null, "right": 2, "up": null, "down": 5, "posx": 10, "posy": 10 },
