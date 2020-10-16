@@ -1,8 +1,6 @@
-картинка
-
 [[https://user-images.githubusercontent.com/8620726/63159362-ed014480-c00a-11e9-9412-636b8254e911.png|alt=octocat]]
 
-код программы:
+source code:
 ```lua
 require 'SWE'                               
 
