@@ -6,3 +6,4 @@
 * [[Tutorial4: Lua Terminal]](https://github.com/AndreyBarmaley/SWE_lua/wiki/Tutorial4:-Lua-Terminal) - Lua terminal window
 * [[Tutorial5: Lua Commander]](https://github.com/AndreyBarmaley/SWE_lua/wiki/Tutorial5:-Lua-Commander) - Filesystem Browser on Lua
 * [[Tutorial6: Test FPS]](https://github.com/AndreyBarmaley/SWE_lua/wiki/Tutorial6:-Test-FPS) - Test FPS
+* [[Tutorial8: Digital Clock]](https://github.com/AndreyBarmaley/SWE_lua/wiki/Tutorial8:-Digital-Clock) - Digital clock example
