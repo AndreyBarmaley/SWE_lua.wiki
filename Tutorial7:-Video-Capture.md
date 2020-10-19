@@ -108,8 +108,8 @@ function CreateSimpleColorWindow(color, str, posx, posy, parent)
     return win
 end
 
-area1 = CreateSimpleColorWindow(SWE.Color.DarkSeaGreen, "Color Window1", 100, 100, win)
-area2 = CreateSimpleColorWindow(SWE.Color.Plum, "Color Window2", 150, 150, win)
+win.area1 = CreateSimpleColorWindow(SWE.Color.DarkSeaGreen, "Color Window1", 100, 100, win)
+win.area2 = CreateSimpleColorWindow(SWE.Color.Plum, "Color Window2", 150, 150, win)
 
 SWE.MainLoop(win)
 
