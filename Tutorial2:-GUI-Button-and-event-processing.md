@@ -1,4 +1,3 @@
-**пример 2:**
 [[https://user-images.githubusercontent.com/8620726/62915038-78b47000-bd82-11e9-9064-7eb54b7a9895.png]]
 
 source code:
