@@ -31,12 +31,6 @@ for num = 1, 5000 do
     table.insert(win.rects, RandomColorRect())
 end
 
-function ToInt(x)
-    local integral, fractal = math.modf(x)
-    return integral
-end
-
-
 function win.RenderWindow()
     win:RenderClear(SWE.Color.Navy)
     for num = 1, #win.rects do
@@ -64,7 +58,8 @@ function win.SystemTickEvent(time)
 end
 
 function win.SystemRenderEvent(time)
-    win.fps = ToInt(1000 / time)
+    local integral, fractal = math.modf(1000 / time)
+    win.fps = integral
 end
 
 SWE.MainLoop(win)
