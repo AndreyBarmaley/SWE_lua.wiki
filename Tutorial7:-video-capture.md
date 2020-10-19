@@ -50,11 +50,9 @@ function CreateSimpleColorWindow(color, str, posx, posy, parent)
 	win:RenderRect(win.colbr, win.rtbar, true)
 	win:RenderTexture(win.text, (win.width - win.text.width) / 2, 2)
 	if win.focus and win.parent.frame ~= nil then
-	    --win:RenderTexture(win.parent.frame, 10, 26)
 	    local small = SWE.Texture(128, 96)
 	    small:RenderTexture(win.parent.frame)
 	    win:RenderTexture(small, 10, 26)
-	    --win:RenderTexture(win.parent.frame, 10, 26, 128, 96)
 	else
 	    win:RenderRect(SWE.Color.Blue, 10, 26, 128, 96, true)
 	end
@@ -64,8 +62,9 @@ function CreateSimpleColorWindow(color, str, posx, posy, parent)
     win.MouseFocusEvent = function(focus)
 	if focus then
 	    win.colbr = SWE.Color.DimGray
-	else
-	    win.colbr = SWE.Color.Silver
+            SWE.Scene.TopLayer(win)
+	 else
+	     win.colbr = SWE.Color.Silver
 	end
 	win.focus = focus
 	SWE.DisplayDirty()
