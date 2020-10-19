@@ -1,6 +1,8 @@
 == Tutorials ==
 
 * [[Tutorial1: Hello World!]](https://github.com/AndreyBarmaley/SWE_lua/wiki/Tutorial1:-Hello-World) - Simple window with label
-* [[Tutorial2: Event processing]](https://github.com/AndreyBarmaley/SWE_lua/wiki/Tutorial2:-GUI-Button-and-event-processing) - Simple buttons and event processing
-* [[Tutorial3: Puzzle 15]](https://github.com/AndreyBarmaley/SWE_lua/wiki/Tutorial3:-Puzzle-15) - Game puzzzle
-* [[Tutorial5: FileBroswer]](https://github.com/AndreyBarmaley/SWE_lua/wiki/Tutorial5:-Lua-Commander) - File browser
+* [[Tutorial2: GUI Button and event processing]](https://github.com/AndreyBarmaley/SWE_lua/wiki/Tutorial2:-GUI-Button-and-event-processing) - Simple window with button and a demonstration of how the event processing works.
+* [[Tutorial3: Puzzle 15]](https://github.com/AndreyBarmaley/SWE_lua/wiki/Tutorial3:-Puzzle-15) - Puzzle 15 game
+* [[Tutorial4: Lua Terminal]](https://github.com/AndreyBarmaley/SWE_lua/wiki/Tutorial4:-Lua-Terminal) - Lua terminal window
+* [[Tutorial5: Lua Commander]](https://github.com/AndreyBarmaley/SWE_lua/wiki/Tutorial5:-Lua-Commander) - Filesystem Browser on Lua
+* [[Tutorial6: Test FPS]](https://github.com/AndreyBarmaley/SWE_lua/wiki/Tutorial6:-Test-FPS) - Test FPS
