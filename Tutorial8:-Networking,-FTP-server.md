@@ -1,13 +1,12 @@
 source code:
 ```lua
-require 'SWE'
 
 -- FTP Lua Server: concept
 --
 -- FTP port listen 2121
 -- FTP data port set 45001 - 450999
 
--- require 'SWE'
+require 'SWE'
 SWE.SetDebug(true)
 
 local version = "LuaFTP 01"
@@ -45,7 +44,6 @@ function FixedPath(path)
 end
 
 function FtpCommands(client)
-
     local ftp = {}
 
     ftp.banner = version
@@ -419,7 +417,7 @@ function FtpCommands(client)
                 -- chomp string
                 str = string.gsub(str, "[\r\n]+", "")
 
-                -- slit command, args
+                -- split command, args
                 local i1, i2, cmd, argv = string.find(str,"(%a+)%s*(.*)")
                 cmd = string.upper(cmd)
 
