@@ -37,7 +37,7 @@ function win.RenderWindow()
         local t = win.rects[num]
         win:RenderRect(t.color, t.rect, true)
     end
-    win:RenderText(win.frs, tostring(win.fps) .. " fps", SWE.Color.Black, 780, 580, SWE.Align.Right, SWE.Align.Bottom)
+    win:RenderText(win.frs, tostring(win.fps) .. " fps", SWE.Color.Black, win.width-20, win.height-20, SWE.Align.Right, SWE.Align.Bottom)
     print(win.fps, "fps")
     return true
 end
