@@ -20,8 +20,8 @@ win.rects = {}
 function RandomColorRect()                                                                                             
     local t = {}                                                                                                       
     local col = colors[math.random(#colors)]                                                                           
-    local posx = math.random(800-32)                                                                                   
-    local posy = math.random(600-32)                                                                                   
+    local posx = math.random(win.width-32)                                                                                   
+    local posy = math.random(win.height-32)                                                                                   
     t.color = SWE.Color[col]                                                                                           
     t.rect = SWE.Rect(posx, posy, 32, 32)                                                                              
     return t
