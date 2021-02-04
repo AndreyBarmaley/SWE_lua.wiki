@@ -139,6 +139,9 @@ local function ShapeAllowMoveLeft(shape)
     return false
 end
 
+local function ShapeRotate(shape)
+end
+
 -- window virtual
 function win.RenderWindow()
     win:RenderClear(SWE.Color.Silver)
@@ -205,6 +208,8 @@ function win.KeyPressEvent(key)
         SWE.DisplayDirty()
         return true
     elseif key == SWE.Key.UP then
+        ShapeRotate(config.shape1.shape)
+        SWE.DisplayDirty()
         return true
     elseif key == SWE.Key.DOWN then
         config.fastdown = true
