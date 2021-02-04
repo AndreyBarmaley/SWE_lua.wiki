@@ -1,3 +1,5 @@
+[[https://user-images.githubusercontent.com/8620726/106835477-50fc4a80-668f-11eb-826a-3bcc51b03d2a.png]]
+
 source code:
 ```lua
 require 'SWE'
