@@ -139,7 +139,7 @@ local function ShapeAllowMoveLeft(shape)
     return false
 end
 
-local function ShapeRotate(shape)
+local function ShapeRotateRight(shape)
     local tmp = shape[1]
     shape[1] = shape[13]
     shape[13] = shape[16]
@@ -231,7 +231,7 @@ function win.KeyPressEvent(key)
         SWE.DisplayDirty()
         return true
     elseif key == SWE.Key.UP then
-        ShapeRotate(config.shape1.shape)
+        ShapeRotateRight(config.shape1.shape)
         SWE.DisplayDirty()
         return true
     elseif key == SWE.Key.DOWN then
