@@ -140,6 +140,29 @@ local function ShapeAllowMoveLeft(shape)
 end
 
 local function ShapeRotate(shape)
+    local tmp = shape[1]
+    shape[1] = shape[13]
+    shape[13] = shape[16]
+    shape[16] = shape[4]
+    shape[4] = tmp
+            
+    tmp = shape[2]
+    shape[2] = shape[9]
+    shape[9] = shape[15]
+    shape[15] = shape[8]
+    shape[8] = tmp
+    
+    tmp = shape[3]
+    shape[3] = shape[5]
+    shape[5] = shape[14]
+    shape[14] = shape[12]
+    shape[12] = tmp
+    
+    tmp = shape[6]
+    shape[6] = shape[10]
+    shape[10] = shape[11]
+    shape[11] = shape[7]
+    shape[7] = tmp
 end
 
 -- window virtual
